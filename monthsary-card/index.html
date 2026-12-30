@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Monthsary, Analex</title>
+  <meta name="description" content="A minimal interactive monthsary keepsake card with Spotify love songs and a shareable heart QR code." />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <div class="card-shell">
+      <div class="card-scallop">
+
+        <!-- ============================================
+             VIEW 1: COVER
+             ============================================ -->
+        <section class="view view-cover is-active" id="view-cover" aria-label="Monthsary Cover">
+          <div class="cover-heart-badge stagger-1" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <p class="cover-kicker stagger-1">FOR <span id="coverPartnerLabel">ANALEX</span></p>
+          <h1 class="cover-title stagger-2">
+            <span class="shimmer-text" id="coverTitleText">happy<br/>monthsary</span>
+          </h1>
+          <div class="cover-divider stagger-2"></div>
+          <p class="cover-note stagger-3" id="coverNoteText">since July 31, 2023 · a little gift for you, lovelove</p>
+          <div class="cover-meta stagger-3">
+            <span id="coverDaysBadge">Since July 31, 2023</span>
+          </div>
+          <button class="cover-open-btn stagger-4" id="btnOpenGift" type="button">
+            <span>Open your gift</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </section>
+
+        <!-- ============================================
+             VIEW 2: GIFT GRID HUB (L O V E)
+             ============================================ -->
+        <section class="view view-hub" id="view-hub" aria-label="Gift Menu">
+          <h2 class="hub-title stagger-1">GIFT</h2>
+          <p class="hub-subtitle stagger-1" id="hubSubtitleText">every 31st, still you</p>
+
+          <div class="gift-grid stagger-2">
+            <button class="gift-tile" type="button" data-open="wrapped" data-tile="L">
+              <span class="tile-check" aria-hidden="true">✓</span>
+              <span class="tile-letter">L</span>
+              <span class="tile-label">Wrapped</span>
+            </button>
+            <button class="gift-tile" type="button" data-open="highlights" data-tile="O">
+              <span class="tile-check" aria-hidden="true">✓</span>
+              <span class="tile-letter">O</span>
+              <span class="tile-label">Highlights</span>
+            </button>
+            <button class="gift-tile" type="button" data-open="bucket" data-tile="V">
+              <span class="tile-check" aria-hidden="true">✓</span>
+              <span class="tile-letter">V</span>
+              <span class="tile-label">Bucket List</span>
+            </button>
+            <button class="gift-tile" type="button" data-open="letter" data-tile="E">
+              <span class="tile-check" aria-hidden="true">✓</span>
+              <span class="tile-letter">E</span>
+              <span class="tile-label">Letter &amp; Song</span>
+            </button>
+          </div>
+
+          <p class="hub-hint stagger-3">
+            <span id="hubProgressText">Tap any tile to open (0/4)</span>
+          </p>
+        </section>
+
+        <!-- ============================================
+             VIEW 3: WRAPPED
+             ============================================ -->
+        <section class="view view-wrapped" id="view-wrapped" aria-label="Our Monthsary Wrapped">
+          <div class="section-header stagger-1">
+            <h2 class="section-title">Wrapped</h2>
+            <p class="section-sub" id="wrappedSubText">a little recap of us</p>
+          </div>
+
+          <div class="wrapped-grid stagger-2">
+            <div class="stat-card stat-card--accent">
+              <span class="stat-label">Been together for</span>
+              <span class="stat-value" id="statDuration">3 yrs &amp; 5 mos</span>
+              <span class="stat-value-sub" id="statDaysCount">Since July 31, 2023</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Best core memory</span>
+              <p class="stat-body" id="statCoreMemory"></p>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Our phrase</span>
+              <p class="stat-body" id="statPhrase"></p>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Comfort habit</span>
+              <p class="stat-body" id="statHabit"></p>
+            </div>
+            <div class="stat-card stat-card--full">
+              <span class="stat-label" id="statSoundtrackLabel">OUR TOP THREE SOUNDTRACK</span>
+              <div class="soundtrack-list" id="soundtrackList"></div>
+            </div>
+          </div>
+
+          <div class="section-footer stagger-3">
+            <button class="back-btn" type="button" data-back="hub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+              Back to gift
+            </button>
+          </div>
+        </section>
+
+        <!-- ============================================
+             VIEW 4: HIGHLIGHTS CAROUSEL
+             ============================================ -->
+        <section class="view view-highlights" id="view-highlights" aria-label="Favorite Highlights">
+          <div class="section-header stagger-1">
+            <h2 class="section-title">Highlights</h2>
+            <p class="section-sub" id="highlightsSubText">some of my favorite photos of us</p>
+          </div>
+
+          <div class="carousel-wrap stagger-2">
+            <button class="nav-circle" id="carouselPrev" type="button" aria-label="Previous photo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+
+            <div class="polaroid-frame" id="polaroidTouchArea">
+              <div class="polaroid-media" id="polaroidMedia"></div>
+              <p class="polaroid-tag" id="polaroidTag"></p>
+              <p class="polaroid-caption" id="polaroidCaption"></p>
+            </div>
+
+            <button class="nav-circle" id="carouselNext" type="button" aria-label="Next photo">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          <div class="carousel-dots stagger-2" id="carouselDots"></div>
+
+          <div class="section-footer stagger-3">
+            <button class="back-btn" type="button" data-back="hub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+              Back to gift
+            </button>
+          </div>
+        </section>
+
+        <!-- ============================================
+             VIEW 5: BUCKET LIST
+             ============================================ -->
+        <section class="view view-bucket" id="view-bucket" aria-label="Our Bucket List">
+          <div class="section-header stagger-1">
+            <h2 class="section-title">Bucket List</h2>
+            <p class="section-sub" id="bucketSubText">little goals I want to do with you</p>
+          </div>
+
+          <div class="bucket-list stagger-2" id="bucketListContainer"></div>
+
+          <div class="bucket-progress stagger-3">
+            <span id="bucketProgressLabel">0 of 10 done together</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="bucketProgressFill"></div>
+            </div>
+          </div>
+
+          <div class="section-footer stagger-3">
+            <button class="back-btn" type="button" data-back="hub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+              Back to gift
+            </button>
+          </div>
+        </section>
+
+        <!-- ============================================
+             VIEW 6: LOVE LETTER + SPOTIFY
+             ============================================ -->
+        <section class="view view-letter" id="view-letter" aria-label="Love Letter and Spotify Song">
+          <div class="section-header stagger-1">
+            <h2 class="section-title letter-heading" id="letterHeading">Happy Monthsary, Lovelove!</h2>
+            <p class="section-sub" id="letterSubText">play the song while you read this</p>
+          </div>
+
+          <div class="spotify-box stagger-2">
+            <iframe
+              id="spotifyIframe"
+              class="spotify-frame"
+              src="https://open.spotify.com/embed/track/4Rlbzn3nj9XJMZTijQUXMs?utm_source=generator&theme=0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+              title="Spotify Love Song Player"
+            ></iframe>
+            <div class="song-switcher" id="songSwitcher"></div>
+          </div>
+
+          <div class="letter-scroll stagger-3" id="letterBody"></div>
+
+          <div class="section-footer stagger-3">
+            <button class="back-btn" type="button" data-back="hub">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 19l-7-7 7-7"/></svg>
+              Back to gift
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
